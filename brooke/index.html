@@ -75,7 +75,7 @@ body{background:#1a1412;display:grid;place-items:center;font:16px/1.45 Outfit,sy
 #s3 .emo svg{position:absolute;inset:-6%;width:112%;height:112%;z-index:-1;overflow:visible}
 #s3 .clock{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center;margin-top:auto}
 #s3 .clock svg{width:132px;height:132px;overflow:visible}
-#s3 .clock .big{font-size:52px}
+#s3 .clock .big{font-size:52px;margin-bottom:6px}
 .rule{margin-top:20px;margin-bottom:24px;font-size:16px;line-height:1.4;border-top:1px solid color-mix(in srgb,var(--ink) 20%,transparent);padding-top:14px}
 .rule b{font-family:Fraunces,serif;font-weight:800;font-size:19px}
 /* 4 word */
@@ -352,10 +352,10 @@ function place(k){C.lay[k].forEach(([x,y,s,r,f],i)=>{gs[i].style.transform=`tran
 // per-slide motifs
 const DECO={};
 
-DECO[0]=M.stamp(24,46,-5,'#0960cc','GREECE','179 photos and videos')+M.stamp(170,100,4,'#0960cc','JAPAN','158 photos and videos');
+DECO[0]=M.stamp(24,46,-5,'#0960cc','GREECE','179 photos and videos')+M.stamp(170,84,4,'#0960cc','JAPAN','158 photos and videos');
 
 DECO[3]=M.ferry(236,236,.6,'#6f9fe0','#0a2550');
-DECO[7]=M.skis(150,372,.8,'#6f9fe0');
+DECO[7]=M.skis(268,96,.6,'#6f9fe0');
 DECO[8]=M.stamp(212,30,5,'#0960cc','IOS','4 Jun');
 
 // slot 7 (the personal "Your …" slide) removed 7 Dec: shift layouts and motifs down
@@ -372,7 +372,7 @@ const decos=[...el('deco').children];
  `<g clip-path="url(#cd)"><path d="${dB}" transform="${tB}" fill="${p.blend}"/></g>`+
  `<path d="${dB}" transform="${tB}" fill="none" stroke="${p.edge}" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`+
  T(la[0]-40,la[1]-6,'You',{s:22,c:C.ink,w:800,a:'middle'})+
- T(lb[0]+40,lb[1]-6,p.name,{s:22,c:p.label,w:p.w,f:p.f.replace(/"/g,"'"),a:'middle'})+
+ T(lb[0]+40,lb[1]-6,p.name,{s:22,c:p.label,w:p.w,f:p.f.replace(/"/g,"'"),a:'middle'}).replace('<text ','<text data-fit="64" ')+
  ws.map((w,i)=>T((la[0]+lb[0])/2,la[1]-(ws.length-1)*8.5+i*17-2,w,{s:13,c:p.wordc,...Q,a:'middle'})).join('')}
 
 // family scale
@@ -431,7 +431,7 @@ function show(i){const from=cur;cur=Math.max(0,Math.min(slides.length-1,i));
  stage.dataset.tone=slides[cur].classList.contains('bone')?'bone':'dark';
  place(cur);fit(slides[cur])}
 /* shrink a heading that is wider than its slide, since display fonts differ in width (9 Dec) */
-function fit(s){s.querySelectorAll('.big,.ihead').forEach(e=>{if(e.classList.contains('mark')||!e.clientWidth)return;e.style.fontSize='';let n=0;while(e.scrollWidth>e.clientWidth+1&&n++<30)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*.95+'px'})}
+function fit(s){s.querySelectorAll('text[data-fit]').forEach(t=>{let f=+t.getAttribute('font-size');while(t.getComputedTextLength()>+t.dataset.fit&&f>12){f--;t.setAttribute('font-size',f)}});s.querySelectorAll('.big,.ihead').forEach(e=>{if(e.classList.contains('mark')||!e.clientWidth)return;e.style.fontSize='';const cs=getComputedStyle(s),lim=s.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);let n=0;while((e.scrollWidth>e.clientWidth+1||e.scrollWidth>lim+1)&&n++<30)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*.95+'px'})}
 document.fonts&&document.fonts.ready.then(()=>fit(slides[cur]));
 function fwd(){const s=slides[cur];if(s.classList.contains('pre')){s.classList.remove('pre');return}show(cur+1)}
 el('next').addEventListener('click',fwd);
