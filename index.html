@@ -18,11 +18,13 @@ body{background:#1c1416;display:grid;place-items:center;font:16px/1.45 Outfit,sy
 h1{font:900 clamp(44px,13vw,64px)/.92 Fraunces,serif;letter-spacing:-.02em}
 h1 span{display:block;font-weight:400;font-size:.42em;letter-spacing:0;margin-top:10px}
 .sub{font-size:15px;opacity:.7}
-nav{display:flex;flex-direction:column;gap:10px}
-nav a{display:flex;align-items:center;justify-content:space-between;min-height:62px;padding:12px 20px;text-decoration:none;color:var(--c-ink,#fff);background:var(--c);font:900 30px/1 Fraunces,serif;letter-spacing:-.01em;box-shadow:3px 4px 0 #0002;transform:rotate(var(--r)) translateX(var(--x));transition:transform .35s var(--ease);opacity:0;animation:in .6s var(--ease) forwards;animation-delay:calc(var(--i)*70ms)}
-nav a::after{content:"→";font:500 22px Outfit,sans-serif}
-nav a:active,nav a:hover{transform:rotate(0) translateX(6px)}
-@keyframes in{from{opacity:0;transform:translateX(-40px) rotate(var(--r))}to{opacity:1}}
+nav{display:flex;flex-direction:column;border-top:1px solid #2a0c1222}
+nav a{display:flex;align-items:center;gap:16px;min-height:64px;padding:10px 4px;border-bottom:1px solid #2a0c1222;text-decoration:none;color:var(--ink);line-height:1;opacity:0;animation:in .6s var(--ease) forwards;animation-delay:calc(var(--i)*70ms);transition:padding .3s var(--ease)}
+nav a i{flex:none;width:16px;height:16px;background:var(--c);clip-path:polygon(6% 0,100% 8%,92% 100%,0 90%);transform:rotate(var(--r))}
+nav a b{font-weight:inherit;flex:1}
+nav a::after{content:"→";font:500 20px Outfit,sans-serif;opacity:.5}
+nav a:active,nav a:hover{padding-left:12px}
+@keyframes in{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
 footer{font-size:12px;opacity:.55}
 </style>
 </head>
@@ -31,13 +33,13 @@ footer{font-size:12px;opacity:.55}
   <h1>FamBam <span>Wrapped 2026</span></h1>
   <p class="sub">Tap your name to see your year in the chat.</p>
   <nav>
-    <a href="jake/" style="font-family:'JetBrains Mono',monospace;font-size:26px;--c:#6e1f2b;--r:-.9deg;--x:4px;--i:0">Jake</a>
-    <a href="dad/" style="font-family:Cinzel,serif;font-size:28px;--c:#4a2e1f;--r:-1.2deg;--x:0px;--i:1">Dad</a>
-    <a href="mum/" style="font-family:VT323,monospace;font-size:38px;--c:#e07a2e;--r:.8deg;--x:4px;--i:2">Mum</a>
-    <a href="brooke/" style="font-family:Shrikhand,cursive;font-size:30px;--c:#0960cc;--r:-.6deg;--x:2px;--i:3">Brooke</a>
-    <a href="skye/" style="font-family:Caveat,cursive;font-size:40px;--c:#bad69b;--c-ink:#2a0c12;--r:1.1deg;--x:5px;--i:4">Skye</a>
-    <a href="flynn/" style="font-family:'Bebas Neue',sans-serif;font-size:38px;--c:#8310c5;--r:.5deg;--x:6px;--i:5">Flynn</a>
-    <a href="kyra/" style="font-family:'Courier Prime',monospace;font-size:30px;--c:#b3d1ee;--c-ink:#2a0c12;--r:-1deg;--x:6px;--i:6">Kyra</a>
+    <a href="jake/" style="font-family:'JetBrains Mono',monospace;font-size:26px;--c:#6e1f2b;--r:-5deg;--i:0"><i></i><b>Jake</b></a>
+    <a href="dad/" style="font-family:Cinzel,serif;font-size:28px;--c:#4a2e1f;--r:-7deg;--i:1"><i></i><b>Dad</b></a>
+    <a href="mum/" style="font-family:VT323,monospace;font-size:38px;--c:#e07a2e;--r:5deg;--i:2"><i></i><b>Mum</b></a>
+    <a href="brooke/" style="font-family:Shrikhand,cursive;font-size:30px;--c:#0960cc;--r:-4deg;--i:3"><i></i><b>Brooke</b></a>
+    <a href="skye/" style="font-family:Caveat,cursive;font-size:40px;--c:#bad69b;--r:7deg;--i:4"><i></i><b>Skye</b></a>
+    <a href="flynn/" style="font-family:'Bebas Neue',sans-serif;font-size:38px;--c:#8310c5;--r:3deg;--i:5"><i></i><b>Flynn</b></a>
+    <a href="kyra/" style="font-family:'Courier Prime',monospace;font-size:30px;--c:#b3d1ee;--r:-6deg;--i:6"><i></i><b>Kyra</b></a>
   </nav>
   <footer>1 January – 5 December 2026</footer>
 </main>
