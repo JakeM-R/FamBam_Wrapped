@@ -28,6 +28,11 @@ def main(src, site='.'):
         html = html.replace(
             "${n}${n==='Jake'?'':' · soon'}</span>`)",
             "${n}${n==='Jake'?'':' →'}</span>`).map((h,i)=>i?`<a href=\"../${['jake','dad','mum','brooke','skye','flynn','kyra'][i]}/\" style=\"color:inherit;text-decoration:none\">${h}</a>`:h)")
+        # The wrap slide holds the Everyone's Wrapped links: keep it above the tap zones.
+        import re
+        m = re.search(r'<section class="slide([^"]*)"([^>]*)>(?:(?!<section).)*?id="ppl"', html, re.S)
+        if m and 'interactive' not in m.group(1):
+            html = html[:m.start()] + html[m.start():m.end()].replace(f'class="slide{m.group(1)}"', f'class="slide{m.group(1)} interactive"', 1) + html[m.end():]
         if NOINDEX not in html:
             html = html.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n' + NOINDEX, 1)
         out = site / name / 'index.html'
