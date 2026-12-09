@@ -7,7 +7,7 @@
 <title>Flynn's FamBam 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,800;9..144,900&family=Libre+Baskerville:ital@0;1&family=Outfit:wght@400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,800;9..144,900&family=Libre+Baskerville:ital@0;1&family=Outfit:wght@400;500&family=Bebas+Neue&family=Courier+Prime:wght@700&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: deadpan narrator; the family's own replies do the teasing.
@@ -99,6 +99,8 @@ body{background:#1a1412;display:grid;place-items:center;font:16px/1.45 Outfit,sy
 /* 6 person */
 #s6 h2{font-size:clamp(80px,28vw,124px)}
 #s6 .mid{flex:1}
+/* name sits lower, nearer the overlap (Jake, 9 Dec) */
+#s6>.kick{margin-top:clamp(36px,11vh,100px)}
 #s6 .foot{margin-bottom:22px}
 /* 7 personal (per page) */
 #s7 h2{font-size:clamp(44px,13.5vw,60px);line-height:.92}
@@ -247,7 +249,7 @@ body{background:#1a1412;display:grid;place-items:center;font:16px/1.45 Outfit,sy
   </section>
   <section class="slide dark" id="s6" aria-label="Your person">
     <p class="kick pop">Your person</p>
-    <h2 class="big pop">Kyra.</h2>
+    <h2 class="big pop" style='font-family:"Courier Prime","Courier New",monospace;font-weight:700'>Kyra.</h2>
     <div class="mid"><svg class="over pop d3" id="pov" viewBox="0 0 360 640" preserveAspectRatio="xMidYMid slice"></svg></div>
     <div class="foot pop d2">
       <p class="sub">You reply to 20% of everything she sends.<span class="it">Jake gets 17%. Brooke gets 7%.</span></p>
@@ -297,7 +299,7 @@ body{background:#1a1412;display:grid;place-items:center;font:16px/1.45 Outfit,sy
     <div class="grid pop d2">
       <div class="tile t1"><p class="lab">Title</p><p class="big">Evolving</p></div>
       <div class="tile t2"><p class="lab">Messages</p><p class="big">501</p></div>
-      <div class="tile t3" style="background:#b3d1ee;color:#2a1d16"><p class="lab">Person</p><p class="big">Kyra</p></div>
+      <div class="tile t3" style="background:#b3d1ee;color:#2a1d16"><p class="lab">Person</p><p class="big" style='font-family:"Courier Prime","Courier New",monospace;font-weight:700'>Kyra</p></div>
       <div class="tile t4"><p class="lab">Word</p><p class="big">holy</p></div>
       <div class="tile t5"><p class="lab">Emojis</p><p class="big">15</p></div>
       <div class="tile t6"><p class="lab">Catchphrase</p><p class="it">“It’s called intermittent fasting ☝️🤓”</p></div>
@@ -312,7 +314,7 @@ body{background:#1a1412;display:grid;place-items:center;font:16px/1.45 Outfit,sy
 
 <script>
 {
-const C={"me": "Flynn", "df": "\"Bebas Neue\",Impact,sans-serif", "dw": 400, "ink": "#8310c5", "clay": "#c98b7a", "tok": {"P": "#8310c5", "S": "#5a1488", "C": "#c98b7a", "B": "#f1e9dc", "D": "#240736", "A0": "#b98cf0", "A1": "#b98cf0", "A2": "#dcc8f5", "X": "#b3d1ee", "XL": "#dde9f6"}, "fam": [["Dad", 1204], ["Brooke", 709], ["Skye", 590], ["Flynn", 501], ["Jake", 218], ["Mum", 209], ["Kyra", 193]], "famc": {"Dad": "#4a2e1f", "Mum": "#e07a2e", "Brooke": "#0960cc", "Skye": "#bad69b", "Flynn": "#8310c5", "Kyra": "#b3d1ee", "Jake": "#6e1f2b"}, "light": ["Skye", "Kyra", "Mum"], "order": ["Jake", "Dad", "Mum", "Brooke", "Skye", "Flynn", "Kyra"], "links": {"Jake": "../jake/", "Dad": "../dad/", "Mum": "../mum/", "Brooke": "../brooke/", "Skye": "../skye/", "Flynn": "../flynn/", "Kyra": "../kyra/"}, "emos": ["😂", "☝️", "🤓"], "emoc": ["P", "C", "A0"], "hour": 16, "rounds": [["Imagine if kidney stones were worth money", "Skye", "27 November, on Dad’s kidney op."], ["Doesn’t cover much, thank god he’s wearing pants today 😅", "Dad", "24 May."], ["Is Coconut wearing shorts????", "Mum", "5 September."], ["Yours isn't a proper Greek salad though Brooke", "Jake", "3 June."], ["i need a pa why are they asking me dumb questions", "Brooke", "23 March, on her passport form."]], "shapes": [[40, 0.02, 81, 100, 100, 0], [40, 0.02, 82, 100, 100, 0], [40, 0.02, 83, 100, 100, 0], [13, 0.1, 51, 100, 100, 0], [13, 0.1, 52, 100, 100, 0]], "extra": ["<circle r=\"62\" fill=\"none\" stroke=\"#0000002e\" stroke-width=\"5\"/><circle r=\"15\" fill=\"#00000038\"/>", "<circle r=\"62\" fill=\"none\" stroke=\"#0000002e\" stroke-width=\"5\"/><circle r=\"15\" fill=\"#00000038\"/>", "<circle r=\"62\" fill=\"none\" stroke=\"#0000002e\" stroke-width=\"5\"/><circle r=\"15\" fill=\"#00000038\"/>", "", ""], "lay": [[[250, 620, 2.3, 0, "P"], [70, 600, 0.9, 0, "C"], [300, 90, 0.36, 0, "P"], [520, 200, 0.4, 0, "P"], [-160, 260, 0.4, 0, "C"]], [[310, 100, 1.15, 30, "S"], [-70, 730, 1.2, 10, "S"], [340, 450, 0.26, 0, "C"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[440, 330, 1.1, 60, "P"], [-20, 660, 1.0, 40, "C"], [352, 40, 0.24, 0, "D"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[-70, 720, 1.0, 120, "S"], [400, 30, 0.55, 90, "C"], [300, 600, 0.22, 0, "A1"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[380, 60, 1.0, 150, "P"], [-70, 600, 0.7, 120, "C"], [330, 250, 0.18, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[-30, 700, 1.2, 180, "S"], [410, 560, 0.6, 140, "X"], [318, 96, 0.26, 0, "XL"], [140, 370, 0.8, 0, "B"], [226, 370, 0.8, 20, "X"]], [[450, -10, 0.6, 200, "C"], [-80, 720, 0.7, 150, "P"], [345, 630, 0.14, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[220, 840, 1.8, 270, "S"], [-60, 250, 0.6, 220, "C"], [330, 630, 0.24, 0, "A1"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[420, 120, 0.9, 300, "P"], [-60, 330, 0.5, 250, "C"], [330, 40, 0.14, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[400, 250, 0.8, 330, "C"], [-50, 140, 0.5, 280, "S"], [30, 620, 0.2, 0, "A1"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[360, 780, 1.1, 360, "P"], [-90, 740, 0.8, 300, "C"], [340, 50, 0.16, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]]], "person": {"name": "Kyra", "words": ["rocko", "hit"], "blend": "#8c9da8", "edge": "#f1e9dc", "label": "#2a1d16", "wordc": "#2a1d16"}};
+const C={"me": "Flynn", "df": "\"Bebas Neue\",Impact,sans-serif", "dw": 400, "ink": "#8310c5", "clay": "#c98b7a", "tok": {"P": "#8310c5", "S": "#5a1488", "C": "#c98b7a", "B": "#f1e9dc", "D": "#240736", "A0": "#b98cf0", "A1": "#b98cf0", "A2": "#dcc8f5", "X": "#b3d1ee", "XL": "#dde9f6"}, "fam": [["Dad", 1204], ["Brooke", 709], ["Skye", 590], ["Flynn", 501], ["Jake", 218], ["Mum", 209], ["Kyra", 193]], "famc": {"Dad": "#4a2e1f", "Mum": "#e07a2e", "Brooke": "#0960cc", "Skye": "#bad69b", "Flynn": "#8310c5", "Kyra": "#b3d1ee", "Jake": "#6e1f2b"}, "light": ["Skye", "Kyra", "Mum"], "order": ["Jake", "Dad", "Mum", "Brooke", "Skye", "Flynn", "Kyra"], "links": {"Jake": "../jake/", "Dad": "../dad/", "Mum": "../mum/", "Brooke": "../brooke/", "Skye": "../skye/", "Flynn": "../flynn/", "Kyra": "../kyra/"}, "emos": ["😂", "☝️", "🤓"], "emoc": ["P", "C", "A0"], "hour": 16, "rounds": [["Imagine if kidney stones were worth money", "Skye", "27 November, on Dad’s kidney op."], ["Doesn’t cover much, thank god he’s wearing pants today 😅", "Dad", "24 May."], ["Is Coconut wearing shorts????", "Mum", "5 September."], ["Yours isn't a proper Greek salad though Brooke", "Jake", "3 June."], ["i need a pa why are they asking me dumb questions", "Brooke", "23 March, on her passport form."]], "shapes": [[40, 0.02, 81, 100, 100, 0], [40, 0.02, 82, 100, 100, 0], [40, 0.02, 83, 100, 100, 0], [13, 0.1, 51, 100, 100, 0], [13, 0.1, 52, 100, 100, 0]], "extra": ["<circle r=\"62\" fill=\"none\" stroke=\"#0000002e\" stroke-width=\"5\"/><circle r=\"15\" fill=\"#00000038\"/>", "<circle r=\"62\" fill=\"none\" stroke=\"#0000002e\" stroke-width=\"5\"/><circle r=\"15\" fill=\"#00000038\"/>", "<circle r=\"62\" fill=\"none\" stroke=\"#0000002e\" stroke-width=\"5\"/><circle r=\"15\" fill=\"#00000038\"/>", "", ""], "lay": [[[250, 620, 2.3, 0, "P"], [70, 600, 0.9, 0, "C"], [300, 90, 0.36, 0, "P"], [520, 200, 0.4, 0, "P"], [-160, 260, 0.4, 0, "C"]], [[310, 100, 1.15, 30, "S"], [-70, 730, 1.2, 10, "S"], [340, 450, 0.26, 0, "C"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[440, 330, 1.1, 60, "P"], [-20, 660, 1.0, 40, "C"], [352, 40, 0.24, 0, "D"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[-70, 720, 1.0, 120, "S"], [400, 30, 0.55, 90, "C"], [300, 600, 0.22, 0, "A1"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[380, 60, 1.0, 150, "P"], [-70, 600, 0.7, 120, "C"], [330, 250, 0.18, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[-30, 700, 1.2, 180, "S"], [410, 560, 0.6, 140, "X"], [318, 96, 0.26, 0, "XL"], [140, 370, 0.8, 0, "B"], [226, 370, 0.8, 20, "X"]], [[450, -10, 0.6, 200, "C"], [-80, 720, 0.7, 150, "P"], [345, 630, 0.14, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[220, 840, 1.8, 270, "S"], [-60, 250, 0.6, 220, "C"], [330, 630, 0.24, 0, "A1"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[420, 120, 0.9, 300, "P"], [-60, 330, 0.5, 250, "C"], [330, 40, 0.14, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[400, 250, 0.8, 330, "C"], [-50, 140, 0.5, 280, "S"], [30, 620, 0.2, 0, "A1"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[360, 780, 1.1, 360, "P"], [-90, 740, 0.8, 300, "C"], [340, 50, 0.16, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]]], "person": {"name": "Kyra", "words": ["rocko", "hit"], "blend": "#8c9da8", "edge": "#f1e9dc", "label": "#2a1d16", "wordc": "#2a1d16", "f": "\"Courier Prime\",\"Courier New\",monospace", "w": 700}};
 const BONE='#f1e9dc';
 const el=id=>document.getElementById(id);
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
@@ -369,7 +371,7 @@ const decos=[...el('deco').children];
  `<g clip-path="url(#cd)"><path d="${dB}" transform="${tB}" fill="${p.blend}"/></g>`+
  `<path d="${dB}" transform="${tB}" fill="none" stroke="${p.edge}" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`+
  T(la[0]-40,la[1]-6,'You',{s:22,c:C.ink,w:800,a:'middle'})+
- T(lb[0]+40,lb[1]-6,p.name,{s:22,c:p.label,w:800,a:'middle'})+
+ T(lb[0]+40,lb[1]-6,p.name,{s:22,c:p.label,w:p.w,f:p.f.replace(/"/g,"'"),a:'middle'})+
  ws.map((w,i)=>T((la[0]+lb[0])/2,la[1]-(ws.length-1)*8.5+i*17-2,w,{s:13,c:p.wordc,...Q,a:'middle'})).join('')}
 
 // family scale
