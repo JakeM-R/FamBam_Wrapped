@@ -1,8 +1,45 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
+<html lang="en">
+<head>
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>FamBam 2026</title>
-<style>html,body{margin:0;height:100%;background:#111;color:#eee;font:16px/1.4 system-ui,sans-serif}
-div{display:flex;align-items:center;justify-content:center;height:100%;padding:24px;box-sizing:border-box;text-align:center}</style>
-</head><body><div>FamBam Wrapped 2026. Open the link you were sent.</div></body></html>
+<title>FamBam Wrapped 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,900&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bone:#f1e9dc;--ink:#2a0c12;--ease:cubic-bezier(.65,0,.25,1)}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{background:#1c1416;display:grid;place-items:center;font:16px/1.45 Outfit,system-ui,sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.card{position:relative;width:min(100vw,460px);min-height:100svh;background:var(--bone);padding:56px 24px 40px;display:flex;flex-direction:column;justify-content:center;gap:28px;overflow:hidden}
+@media(min-width:520px){.card{min-height:auto;margin:32px 0;border-radius:18px;box-shadow:0 30px 80px #0008}}
+h1{font:900 clamp(44px,13vw,64px)/.92 Fraunces,serif;letter-spacing:-.02em}
+h1 span{display:block;font-weight:400;font-size:.42em;letter-spacing:0;margin-top:10px}
+.sub{font-size:15px;opacity:.7}
+nav{display:flex;flex-direction:column;gap:10px}
+nav a{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;text-decoration:none;color:var(--c-ink,#fff);background:var(--c);font:900 30px/1 Fraunces,serif;letter-spacing:-.01em;box-shadow:3px 4px 0 #0002;transform:rotate(var(--r)) translateX(var(--x));transition:transform .35s var(--ease);opacity:0;animation:in .6s var(--ease) forwards;animation-delay:calc(var(--i)*70ms)}
+nav a::after{content:"→";font:500 22px Outfit,sans-serif}
+nav a:active,nav a:hover{transform:rotate(0) translateX(6px)}
+@keyframes in{from{opacity:0;transform:translateX(-40px) rotate(var(--r))}to{opacity:1}}
+footer{font-size:12px;opacity:.55}
+</style>
+</head>
+<body>
+<main class="card">
+  <h1>FamBam <span>Wrapped 2026</span></h1>
+  <p class="sub">Tap your name to see your year in the chat.</p>
+  <nav>
+    <a href="jake/"   style="--c:#6e1f2b;--r:-.9deg;--x:4px;--i:0">Jake</a>
+    <a href="dad/"    style="--c:#4a2e1f;--r:-1.2deg;--x:0px;--i:1">Dad</a>
+    <a href="mum/"    style="--c:#e07a2e;--r:.8deg;--x:4px;--i:2">Mum</a>
+    <a href="brooke/" style="--c:#0960cc;--r:-.6deg;--x:2px;--i:3">Brooke</a>
+    <a href="skye/"   style="--c:#bad69b;--c-ink:#2a0c12;--r:1.1deg;--x:5px;--i:4">Skye</a>
+    <a href="flynn/"  style="--c:#8310c5;--r:.5deg;--x:6px;--i:5">Flynn</a>
+    <a href="kyra/"   style="--c:#b3d1ee;--c-ink:#2a0c12;--r:-1deg;--x:6px;--i:6">Kyra</a>
+  </nav>
+  <footer>1 January – 5 December 2026</footer>
+</main>
+</body>
+</html>
