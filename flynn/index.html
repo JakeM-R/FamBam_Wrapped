@@ -7,7 +7,7 @@
 <title>Flynn's FamBam 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,800;9..144,900&family=Libre+Baskerville:ital@0;1&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,800;9..144,900&family=Libre+Baskerville:ital@0;1&family=Outfit:wght@400;500&family=Permanent+Marker&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: deadpan narrator; the family's own replies do the teasing.
@@ -87,6 +87,8 @@ body{background:#1a1412;display:grid;place-items:center;font:16px/1.45 Outfit,sy
 /* 5 catchphrase */
 #s5 .q{margin:auto 0;text-align:center}
 #s5 .q .mark{font-size:110px;line-height:.6;display:block;color:var(--clay);height:46px}
+/* the intro beat already says "Your catchphrase"; drop the small label so the quote mark has room (9 Dec) */
+#s5>.kick{display:none}
 #s5 blockquote{font-size:clamp(28px,8.6vw,36px);line-height:1.15}
 #s5 .by{margin-top:12px;font-size:13px;opacity:.7}
 #s5 .ctx{margin-top:18px;display:grid;gap:6px;justify-items:center}
@@ -164,26 +166,24 @@ body{background:#1a1412;display:grid;place-items:center;font:16px/1.45 Outfit,sy
 
 @media (prefers-reduced-motion:reduce){.pop,.slide,#shapes g.s,#shapes path.f,.ground,#deco>g{transition:none!important;transform:none}.on .pop{opacity:1}}
 @media (max-height:700px){.slide{padding-top:50px}#s2 h2{font-size:110px}#s4 h2{font-size:76px}#s6 h2{font-size:84px}#s8 h2{font-size:52px}}
-/* centre content around the eyeline (9 Dec) */
-.slide{justify-content:center}
-#s2 .scale{margin:26px 0 0}
-#s3 .clock{margin-top:28px}
-#s3 .rule{margin-bottom:0}
-#s4 ul,#s4 .tiny{margin-top:28px}
-#s4 .end{margin-bottom:0}
-#s5 .q{margin:0}
-#s7 .end{margin-top:22px;margin-bottom:0}
-#s8 .mid{flex:none}
-#s8 ul{margin-top:22px}
-#s8 .end{margin-bottom:0}
-.tl{margin-top:22px;margin-bottom:0}
+/* bring top-heavy content down towards the middle; low content stays low (9 Dec) */
+#s2>:first-child,#s3>:first-child,#s4>:first-child,#s8>:first-child,#s9>:first-child,#s10>:first-child,#s11>:first-child{margin-top:auto}
 #s10 .gq{margin-top:0}
-#s10 .gnav{margin-top:26px;margin-bottom:0}
-.everyone{margin-top:22px}
+#s5.pre{justify-content:center}
 /* catchphrase: big intro beat, tap to reveal (9 Dec) */
 #s5 .intro{display:none}
 #s5.pre>*{display:none}
-#s5.pre>.intro{display:block;font-size:clamp(46px,14.6vw,62px);line-height:.92}
+#s5.pre>.intro{display:flex}
+.intro{flex-direction:column;align-items:center;text-align:center;gap:6px}
+.intro .imark{font-size:150px;line-height:.55;height:70px;color:var(--clay);animation:iwob 2.4s ease-in-out infinite}
+.intro .ihead{font:400 clamp(44px,13.5vw,58px)/1.02 "Permanent Marker",cursive;color:var(--p);transform:rotate(-4deg);margin:14px 0 26px;animation:iin .6s cubic-bezier(.2,1.4,.4,1) both}
+.intro .itap{font:500 15px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:12px 20px;border:1.5px solid currentColor;clip-path:polygon(2% 0,100% 6%,97% 100%,0 92%);animation:ipulse 1.6s ease-in-out infinite .6s}
+.intro .itap span{display:inline-block;animation:inudge 1.6s ease-in-out infinite .6s}
+@keyframes iwob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(6deg) translateY(-6px)}}
+@keyframes iin{from{opacity:0;transform:rotate(-14deg) scale(.6)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
+@keyframes ipulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes inudge{0%,100%{transform:none}50%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.intro *{animation:none!important}}
 #s5 blockquote{font-size:clamp(36px,11vw,48px);line-height:1.1}
 #s5:not(.pre)>*{animation:rv .5s cubic-bezier(.2,.8,.2,1) both}
 #s5:not(.pre)>.q{animation-delay:.08s}
@@ -231,7 +231,7 @@ body{background:#1a1412;display:grid;place-items:center;font:16px/1.45 Outfit,sy
     <p class="end small pop d4">Most-said names: Dad and Skye, 4 each. Kyra gets called Kra.</p>
   </section>
   <section class="slide bone pre" id="s5" data-reveal aria-label="Catchphrase">
-    <h2 class="big intro pop">Your<br>catchphrase</h2>
+    <div class="intro"><span class="imark big" aria-hidden="true">“</span><h2 class="ihead">Your catchphrase</h2><p class="itap">Tap to see <span aria-hidden="true">→</span></p></div>
     <p class="kick pop">Your catchphrase</p>
     <div class="q pop d2">
       <span class="mark big">“</span>
@@ -280,7 +280,7 @@ body{background:#1a1412;display:grid;place-items:center;font:16px/1.45 Outfit,sy
     </ol>
   </section>
   <section class="slide dark interactive" id="s10" aria-label="Guess who">
-    <p class="kick pop">Guess who</p>
+    <p class="kick pop">Guess who<span id="gn"></span></p>
     <div class="gq pop d2">
       <span class="mark big">“</span>
       <blockquote class="it" id="gq"></blockquote>
@@ -309,7 +309,7 @@ body{background:#1a1412;display:grid;place-items:center;font:16px/1.45 Outfit,sy
 
 <script>
 {
-const C={"me": "Flynn", "ink": "#8310c5", "clay": "#c98b7a", "tok": {"P": "#8310c5", "S": "#5a1488", "C": "#c98b7a", "B": "#f1e9dc", "D": "#240736", "A0": "#b98cf0", "A1": "#b98cf0", "A2": "#dcc8f5", "X": "#b3d1ee", "XL": "#dde9f6"}, "fam": [["Dad", 1204], ["Brooke", 709], ["Skye", 590], ["Flynn", 501], ["Jake", 218], ["Mum", 209], ["Kyra", 193]], "famc": {"Dad": "#4a2e1f", "Mum": "#e07a2e", "Brooke": "#0960cc", "Skye": "#bad69b", "Flynn": "#8310c5", "Kyra": "#b3d1ee", "Jake": "#6e1f2b"}, "light": ["Skye", "Kyra", "Mum"], "order": ["Jake", "Dad", "Mum", "Brooke", "Skye", "Flynn", "Kyra"], "links": {"Jake": "../jake/", "Dad": "../dad/", "Mum": "../mum/", "Brooke": "../brooke/", "Skye": "../skye/", "Flynn": "../flynn/", "Kyra": "../kyra/"}, "emos": ["😂", "☝️", "🤓"], "emoc": ["P", "C", "A0"], "hour": 16, "rounds": [["Imagine if kidney stones were worth money", "Skye", "27 November, on Dad’s kidney op."], ["Games rigged", "Kyra", "20 June, on the football."]], "shapes": [[40, 0.02, 81, 100, 100, 0], [40, 0.02, 82, 100, 100, 0], [40, 0.02, 83, 100, 100, 0], [13, 0.1, 51, 100, 100, 0], [13, 0.1, 52, 100, 100, 0]], "extra": ["<circle r=\"62\" fill=\"none\" stroke=\"#0000002e\" stroke-width=\"5\"/><circle r=\"15\" fill=\"#00000038\"/>", "<circle r=\"62\" fill=\"none\" stroke=\"#0000002e\" stroke-width=\"5\"/><circle r=\"15\" fill=\"#00000038\"/>", "<circle r=\"62\" fill=\"none\" stroke=\"#0000002e\" stroke-width=\"5\"/><circle r=\"15\" fill=\"#00000038\"/>", "", ""], "lay": [[[250, 620, 2.3, 0, "P"], [70, 600, 0.9, 0, "C"], [300, 90, 0.36, 0, "P"], [520, 200, 0.4, 0, "P"], [-160, 260, 0.4, 0, "C"]], [[310, 100, 1.15, 30, "S"], [-70, 730, 1.2, 10, "S"], [340, 450, 0.26, 0, "C"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[440, 330, 1.1, 60, "P"], [-20, 660, 1.0, 40, "C"], [352, 40, 0.24, 0, "D"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[-70, 720, 1.0, 120, "S"], [400, 30, 0.55, 90, "C"], [300, 600, 0.22, 0, "A1"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[380, 60, 1.0, 150, "P"], [-70, 600, 0.7, 120, "C"], [330, 250, 0.18, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[-30, 700, 1.2, 180, "S"], [410, 560, 0.6, 140, "X"], [318, 96, 0.26, 0, "XL"], [140, 370, 0.8, 0, "B"], [226, 370, 0.8, 20, "X"]], [[450, -10, 0.6, 200, "C"], [-80, 720, 0.7, 150, "P"], [345, 630, 0.14, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[220, 840, 1.8, 270, "S"], [-60, 250, 0.6, 220, "C"], [330, 630, 0.24, 0, "A1"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[420, 120, 0.9, 300, "P"], [-60, 330, 0.5, 250, "C"], [330, 40, 0.14, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[400, 250, 0.8, 330, "C"], [-50, 140, 0.5, 280, "S"], [30, 620, 0.2, 0, "A1"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[360, 780, 1.1, 360, "P"], [-90, 740, 0.8, 300, "C"], [340, 50, 0.16, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]]], "person": {"name": "Kyra", "words": ["rocko", "hit"], "blend": "#8c9da8", "edge": "#f1e9dc", "label": "#2a1d16", "wordc": "#2a1d16"}};
+const C={"me": "Flynn", "ink": "#8310c5", "clay": "#c98b7a", "tok": {"P": "#8310c5", "S": "#5a1488", "C": "#c98b7a", "B": "#f1e9dc", "D": "#240736", "A0": "#b98cf0", "A1": "#b98cf0", "A2": "#dcc8f5", "X": "#b3d1ee", "XL": "#dde9f6"}, "fam": [["Dad", 1204], ["Brooke", 709], ["Skye", 590], ["Flynn", 501], ["Jake", 218], ["Mum", 209], ["Kyra", 193]], "famc": {"Dad": "#4a2e1f", "Mum": "#e07a2e", "Brooke": "#0960cc", "Skye": "#bad69b", "Flynn": "#8310c5", "Kyra": "#b3d1ee", "Jake": "#6e1f2b"}, "light": ["Skye", "Kyra", "Mum"], "order": ["Jake", "Dad", "Mum", "Brooke", "Skye", "Flynn", "Kyra"], "links": {"Jake": "../jake/", "Dad": "../dad/", "Mum": "../mum/", "Brooke": "../brooke/", "Skye": "../skye/", "Flynn": "../flynn/", "Kyra": "../kyra/"}, "emos": ["😂", "☝️", "🤓"], "emoc": ["P", "C", "A0"], "hour": 16, "rounds": [["Imagine if kidney stones were worth money", "Skye", "27 November, on Dad’s kidney op."], ["Doesn’t cover much, thank god he’s wearing pants today 😅", "Dad", "24 May."], ["Is Coconut wearing shorts????", "Mum", "5 September."], ["Yours isn't a proper Greek salad though Brooke", "Jake", "3 June."], ["i need a pa why are they asking me dumb questions", "Brooke", "23 March, on her passport form."]], "shapes": [[40, 0.02, 81, 100, 100, 0], [40, 0.02, 82, 100, 100, 0], [40, 0.02, 83, 100, 100, 0], [13, 0.1, 51, 100, 100, 0], [13, 0.1, 52, 100, 100, 0]], "extra": ["<circle r=\"62\" fill=\"none\" stroke=\"#0000002e\" stroke-width=\"5\"/><circle r=\"15\" fill=\"#00000038\"/>", "<circle r=\"62\" fill=\"none\" stroke=\"#0000002e\" stroke-width=\"5\"/><circle r=\"15\" fill=\"#00000038\"/>", "<circle r=\"62\" fill=\"none\" stroke=\"#0000002e\" stroke-width=\"5\"/><circle r=\"15\" fill=\"#00000038\"/>", "", ""], "lay": [[[250, 620, 2.3, 0, "P"], [70, 600, 0.9, 0, "C"], [300, 90, 0.36, 0, "P"], [520, 200, 0.4, 0, "P"], [-160, 260, 0.4, 0, "C"]], [[310, 100, 1.15, 30, "S"], [-70, 730, 1.2, 10, "S"], [340, 450, 0.26, 0, "C"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[440, 330, 1.1, 60, "P"], [-20, 660, 1.0, 40, "C"], [352, 40, 0.24, 0, "D"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[-70, 720, 1.0, 120, "S"], [400, 30, 0.55, 90, "C"], [300, 600, 0.22, 0, "A1"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[380, 60, 1.0, 150, "P"], [-70, 600, 0.7, 120, "C"], [330, 250, 0.18, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[-30, 700, 1.2, 180, "S"], [410, 560, 0.6, 140, "X"], [318, 96, 0.26, 0, "XL"], [140, 370, 0.8, 0, "B"], [226, 370, 0.8, 20, "X"]], [[450, -10, 0.6, 200, "C"], [-80, 720, 0.7, 150, "P"], [345, 630, 0.14, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[220, 840, 1.8, 270, "S"], [-60, 250, 0.6, 220, "C"], [330, 630, 0.24, 0, "A1"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[420, 120, 0.9, 300, "P"], [-60, 330, 0.5, 250, "C"], [330, 40, 0.14, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[400, 250, 0.8, 330, "C"], [-50, 140, 0.5, 280, "S"], [30, 620, 0.2, 0, "A1"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[360, 780, 1.1, 360, "P"], [-90, 740, 0.8, 300, "C"], [340, 50, 0.16, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]]], "person": {"name": "Kyra", "words": ["rocko", "hit"], "blend": "#8c9da8", "edge": "#f1e9dc", "label": "#2a1d16", "wordc": "#2a1d16"}};
 const BONE='#f1e9dc';
 const el=id=>document.getElementById(id);
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
@@ -394,7 +394,7 @@ el('board').innerHTML=fam.map(([n,v])=>`<div class="r${n===C.me?' me':''}"><span
 
 // guess who
 {const rounds=C.rounds,names=C.order.filter(n=>n!==C.me);let r=0,done=false;
- function load(){done=false;el('gq').textContent=rounds[r][0];el('gres').textContent='';
+ function load(){done=false;el('gq').textContent=rounds[r][0];el('gn').textContent=` · ${r+1} of ${rounds.length}`;el('gres').textContent='';
   el('chips').innerHTML=names.map(n=>`<button class="chip" data-n="${n}">${n}</button>`).join('');
   el('gnext').textContent=r<rounds.length-1?'Skip →':'Next →'}
  el('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||done)return;const ok=b.dataset.n===rounds[r][1];
