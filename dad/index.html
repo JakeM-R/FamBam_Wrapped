@@ -7,7 +7,7 @@
 <title>Dad's FamBam 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,800;9..144,900&family=Libre+Baskerville:ital@0;1&family=Outfit:wght@400;500&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,800;9..144,900&family=Libre+Baskerville:ital@0;1&family=Outfit:wght@400;500&family=Cinzel:wght@700;900&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: deadpan narrator; the family's own replies do the teasing.
@@ -15,7 +15,7 @@ IDEA: a stack of hand-cut coloured paper; the same cut shapes slide, grow and re
 COLOUR and TYPE: one colour per person + its dark ground + bone, one clay accent; Fraunces black for figures, Baskerville italic for quotes, Outfit for small print.
 LAYOUT: full-screen 9:16 story cards, tap right to advance, left to go back, progress ticks on top.
 */
-:root{--p:#4a2e1f;--pd:#2e1c12;--ink:#4a2e1f;--onp:#f1e9dc;--bone:#f1e9dc;--clay:#c98b7a;--a0:#7a5440;--a1:#a8806a;--a2:#d9c3a8;--ease:cubic-bezier(.65,0,.25,1);--shape-ease:var(--ease);--shape-t:.8s}
+:root{--p:#4a2e1f;--pd:#2e1c12;--ink:#4a2e1f;--onp:#f1e9dc;--bone:#f1e9dc;--clay:#c98b7a;--a0:#7a5440;--a1:#a8806a;--a2:#d9c3a8;--df:Cinzel,Georgia,serif;--dw:900;--dw2:700;--ease:cubic-bezier(.65,0,.25,1);--shape-ease:var(--ease);--shape-t:.8s}
 *{box-sizing:border-box;min-width:0;margin:0}
 html,body{height:100%}
 body{background:#1a1412;display:grid;place-items:center;font:16px/1.45 Outfit,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
@@ -33,7 +33,7 @@ body{background:#1a1412;display:grid;place-items:center;font:16px/1.45 Outfit,sy
 .slide{position:absolute;inset:0;padding:60px 28px 30px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .25s ease-out,visibility 0s .25s;z-index:2}
 .slide.on{opacity:1;visibility:visible;transition:opacity .35s ease-out .25s}
 .bone{color:var(--ink)}.dark{color:var(--bone)}
-.big{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"opsz" 144;line-height:.86;letter-spacing:-.02em}
+.big{font-family:var(--df);font-weight:var(--dw);font-variation-settings:"opsz" 144;line-height:.86;letter-spacing:-.02em}
 .it{font-family:"Libre Baskerville",Georgia,serif;font-style:italic}
 .small{font-size:13px;opacity:.75}
 .kick{font-size:13px;opacity:.75;margin-bottom:10px}
@@ -152,6 +152,8 @@ body{background:#1a1412;display:grid;place-items:center;font:16px/1.45 Outfit,sy
 #ppl i{width:10px;height:10px;border-radius:50%;display:inline-block}
 #ppl .me{opacity:1;border-color:var(--ink);font-weight:500}
 #s11 .gnav{margin-bottom:6px}
+/* quote marks keep the shared serif glyph whatever the display font (9 Dec) */
+.mark,.imark{font-family:Fraunces,Georgia,serif;font-weight:900}
 
 #g0 .f,#g1 .f,#g2 .f{stroke:#fbf7f0;stroke-width:6px;vector-effect:non-scaling-stroke}
 #s2 h2{font-size:clamp(96px,32vw,140px)}
@@ -173,7 +175,8 @@ body{background:#1a1412;display:grid;place-items:center;font:16px/1.45 Outfit,sy
 @media (max-height:700px){.slide{padding-top:50px}#s2 h2{font-size:110px}#s4 h2{font-size:76px}#s6 h2{font-size:84px}#s8 h2{font-size:52px}}
 /* bring top-heavy content down towards the middle; low content stays low (9 Dec) */
 #s2>:first-child,#s3>:first-child,#s4>:first-child,#s8>:first-child,#s9>:first-child,#s10>:first-child,#s11>:first-child{margin-top:auto}
-#s10 .gq{margin-top:0}
+#s10 .gq{margin-top:22px}
+@media (max-height:700px){#s10 blockquote{min-height:2.4em}}
 #s5.pre{justify-content:center}
 /* catchphrase: big intro beat, tap to reveal (9 Dec) */
 #s5 .intro{display:none}
@@ -181,7 +184,7 @@ body{background:#1a1412;display:grid;place-items:center;font:16px/1.45 Outfit,sy
 #s5.pre>.intro{display:flex}
 .intro{flex-direction:column;align-items:center;text-align:center;gap:6px}
 .intro .imark{font-size:150px;line-height:.55;height:70px;color:var(--clay);animation:iwob 2.4s ease-in-out infinite}
-.intro .ihead{font:400 clamp(44px,13.5vw,58px)/1.02 "Permanent Marker",cursive;color:var(--p);transform:rotate(-4deg);margin:14px 0 26px;animation:iin .6s cubic-bezier(.2,1.4,.4,1) both}
+.intro .ihead{font-weight:var(--dw);font:var(--dw) clamp(44px,13.5vw,58px)/1.02 var(--df);color:var(--p);transform:rotate(-4deg);margin:14px 0 26px;animation:iin .6s cubic-bezier(.2,1.4,.4,1) both}
 .intro .itap{font:500 15px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:12px 20px;border:1.5px solid currentColor;clip-path:polygon(2% 0,100% 6%,97% 100%,0 92%);animation:ipulse 1.6s ease-in-out infinite .6s}
 .intro .itap span{display:inline-block;animation:inudge 1.6s ease-in-out infinite .6s}
 @keyframes iwob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(6deg) translateY(-6px)}}
@@ -313,13 +316,13 @@ body{background:#1a1412;display:grid;place-items:center;font:16px/1.45 Outfit,sy
 
 <script>
 {
-const C={"me": "Dad", "ink": "#4a2e1f", "clay": "#c98b7a", "tok": {"P": "#4a2e1f", "S": "#4f3324", "C": "#c98b7a", "B": "#f1e9dc", "D": "#2e1c12", "A0": "#7a5440", "A1": "#7a5440", "A2": "#d9c3a8", "X": "#bad69b", "XL": "#dce9cc"}, "fam": [["Dad", 1204], ["Brooke", 709], ["Skye", 590], ["Flynn", 501], ["Jake", 218], ["Mum", 209], ["Kyra", 193]], "famc": {"Dad": "#4a2e1f", "Mum": "#e07a2e", "Brooke": "#0960cc", "Skye": "#bad69b", "Flynn": "#8310c5", "Kyra": "#b3d1ee", "Jake": "#6e1f2b"}, "light": ["Skye", "Kyra", "Mum"], "order": ["Jake", "Dad", "Mum", "Brooke", "Skye", "Flynn", "Kyra"], "links": {"Jake": "../jake/", "Dad": "../dad/", "Mum": "../mum/", "Brooke": "../brooke/", "Skye": "../skye/", "Flynn": "../flynn/", "Kyra": "../kyra/"}, "emos": ["😉", "❤️", "😋"], "emoc": ["P", "C", "A0"], "hour": 17, "rounds": [["get him off the tools", "Brooke", "1 December, on your chainsaw that had no fuel."], ["Undies as an eye cover anyone?", "Flynn", "6 April, in Japan."], ["Why can’t they invent bionic kidneys already 🤦‍♀️", "Skye", "27 November, on your kidney op."], ["Psa to whoever has me for secret santa, i want some Solomon’s", "Kyra", "22 November."], ["Pancakes conveniently can be sweet or savory depending on the course", "Mum", "28 May."]], "shapes": [[4, 0.06, 11, 120, 120, 45], [4, 0.08, 23, 110, 110, 45], [4, 0.05, 5, 110, 110, 45], [13, 0.1, 51, 100, 100, 0], [13, 0.1, 52, 100, 100, 0]], "extra": null, "lay": [[[250, 620, 2.3, 0, "P"], [70, 600, 0.9, 0, "C"], [300, 90, 0.36, 0, "P"], [520, 200, 0.4, 0, "P"], [-160, 260, 0.4, 0, "C"]], [[372, 60, 1.0, 30, "S"], [-70, 730, 1.2, 10, "S"], [345, 330, 0.2, 0, "C"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[440, 330, 1.1, 60, "P"], [-20, 660, 1.0, 40, "C"], [352, 40, 0.24, 0, "D"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[-70, 720, 1.0, 120, "S"], [400, 30, 0.55, 90, "C"], [300, 600, 0.22, 0, "A1"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[380, 60, 1.0, 150, "P"], [-70, 600, 0.7, 120, "C"], [330, 250, 0.18, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[-30, 700, 1.2, 180, "S"], [410, 560, 0.6, 140, "X"], [318, 96, 0.26, 0, "XL"], [140, 370, 0.8, 0, "B"], [226, 370, 0.8, 20, "X"]], [[450, -10, 0.6, 200, "C"], [-80, 720, 0.7, 150, "P"], [345, 630, 0.14, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[220, 840, 1.8, 270, "S"], [-60, 250, 0.6, 220, "C"], [330, 630, 0.24, 0, "A1"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[420, 120, 0.9, 300, "P"], [-60, 330, 0.5, 250, "C"], [330, 40, 0.14, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[400, 250, 0.8, 330, "C"], [-50, 140, 0.5, 280, "S"], [30, 620, 0.2, 0, "A1"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[360, 780, 1.1, 360, "P"], [-90, 740, 0.8, 300, "C"], [340, 50, 0.16, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]]], "person": {"name": "Skye", "words": ["coolest", "legend", "kidney"], "blend": "#92a16d", "edge": "#f1e9dc", "label": "#2a1d16", "wordc": "#2a1d16"}};
+const C={"me": "Dad", "df": "Cinzel,Georgia,serif", "dw": 900, "ink": "#4a2e1f", "clay": "#c98b7a", "tok": {"P": "#4a2e1f", "S": "#4f3324", "C": "#c98b7a", "B": "#f1e9dc", "D": "#2e1c12", "A0": "#7a5440", "A1": "#7a5440", "A2": "#d9c3a8", "X": "#bad69b", "XL": "#dce9cc"}, "fam": [["Dad", 1204], ["Brooke", 709], ["Skye", 590], ["Flynn", 501], ["Jake", 218], ["Mum", 209], ["Kyra", 193]], "famc": {"Dad": "#4a2e1f", "Mum": "#e07a2e", "Brooke": "#0960cc", "Skye": "#bad69b", "Flynn": "#8310c5", "Kyra": "#b3d1ee", "Jake": "#6e1f2b"}, "light": ["Skye", "Kyra", "Mum"], "order": ["Jake", "Dad", "Mum", "Brooke", "Skye", "Flynn", "Kyra"], "links": {"Jake": "../jake/", "Dad": "../dad/", "Mum": "../mum/", "Brooke": "../brooke/", "Skye": "../skye/", "Flynn": "../flynn/", "Kyra": "../kyra/"}, "emos": ["😉", "❤️", "😋"], "emoc": ["P", "C", "A0"], "hour": 17, "rounds": [["get him off the tools", "Brooke", "1 December, on your chainsaw that had no fuel."], ["Undies as an eye cover anyone?", "Flynn", "6 April, in Japan."], ["Why can’t they invent bionic kidneys already 🤦‍♀️", "Skye", "27 November, on your kidney op."], ["Psa to whoever has me for secret santa, i want some Solomon’s", "Kyra", "22 November."], ["Pancakes conveniently can be sweet or savory depending on the course", "Mum", "28 May."]], "shapes": [[4, 0.06, 11, 120, 120, 45], [4, 0.08, 23, 110, 110, 45], [4, 0.05, 5, 110, 110, 45], [13, 0.1, 51, 100, 100, 0], [13, 0.1, 52, 100, 100, 0]], "extra": null, "lay": [[[250, 620, 2.3, 0, "P"], [70, 600, 0.9, 0, "C"], [300, 90, 0.36, 0, "P"], [520, 200, 0.4, 0, "P"], [-160, 260, 0.4, 0, "C"]], [[372, 60, 1.0, 30, "S"], [-70, 730, 1.2, 10, "S"], [345, 330, 0.2, 0, "C"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[440, 330, 1.1, 60, "P"], [-20, 660, 1.0, 40, "C"], [352, 40, 0.24, 0, "D"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[-70, 720, 1.0, 120, "S"], [400, 30, 0.55, 90, "C"], [300, 600, 0.22, 0, "A1"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[380, 60, 1.0, 150, "P"], [-70, 600, 0.7, 120, "C"], [330, 250, 0.18, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[-30, 700, 1.2, 180, "S"], [410, 560, 0.6, 140, "X"], [318, 96, 0.26, 0, "XL"], [140, 370, 0.8, 0, "B"], [226, 370, 0.8, 20, "X"]], [[450, -10, 0.6, 200, "C"], [-80, 720, 0.7, 150, "P"], [345, 630, 0.14, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[220, 840, 1.8, 270, "S"], [-60, 250, 0.6, 220, "C"], [330, 630, 0.24, 0, "A1"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[420, 120, 0.9, 300, "P"], [-60, 330, 0.5, 250, "C"], [330, 40, 0.14, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[400, 250, 0.8, 330, "C"], [-50, 140, 0.5, 280, "S"], [30, 620, 0.2, 0, "A1"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]], [[360, 780, 1.1, 360, "P"], [-90, 740, 0.8, 300, "C"], [340, 50, 0.16, 0, "P"], [520, 320, 0.4, 0, "S"], [-160, 320, 0.4, 0, "C"]]], "person": {"name": "Skye", "words": ["coolest", "legend", "kidney"], "blend": "#92a16d", "edge": "#f1e9dc", "label": "#2a1d16", "wordc": "#2a1d16"}};
 const BONE='#f1e9dc';
 const el=id=>document.getElementById(id);
 let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
 function cut(cx,cy,rx,ry,n,wob,s,a0=0){seed=s;let d='';const o=a0*Math.PI/180;for(let i=0;i<n;i++){const a=i/n*Math.PI*2+o,k=1+(rnd()-.5)*wob;d+=(i?'L':'M')+(cx+Math.cos(a)*rx*k).toFixed(1)+' '+(cy+Math.sin(a)*ry*k).toFixed(1)}return d+'Z'}
 function sheet(d,fill){return `<path d="${d}" fill="#000" transform="translate(4 5)" opacity=".35"/><path d="${d}" fill="${fill}"/>`}
-const T=(x,y,str,o)=>`<text x="${x}" y="${y}" font-family="${o.f||'Fraunces,serif'}" font-weight="${o.w||900}" font-size="${o.s}" fill="${o.c}" ${o.i?'font-style="italic"':''} ${o.a?`text-anchor="${o.a}"`:''}>${str}</text>`;
+const T=(x,y,str,o)=>`<text x="${x}" y="${y}" font-family="${o.f||C.df}" font-weight="${o.w||C.dw}" font-size="${o.s}" fill="${o.c}" ${o.i?'font-style="italic"':''} ${o.a?`text-anchor="${o.a}"`:''}>${str}</text>`;
 const O={f:'Outfit,sans-serif',w:500},Q={f:'Libre Baskerville,serif',w:400,i:1};
 // colour tokens used by the layouts
 const K=C.tok;const col=t=>K[t]||t;
@@ -429,7 +432,10 @@ function show(i){const from=cur;cur=Math.max(0,Math.min(slides.length-1,i));
  decos.forEach((g,k)=>g.classList.toggle('on',k===cur));
  fills.forEach((f,k)=>f.style.width=k<=cur?'100%':'0');
  stage.dataset.tone=slides[cur].classList.contains('bone')?'bone':'dark';
- place(cur)}
+ place(cur);fit(slides[cur])}
+/* shrink a heading that is wider than its slide, since display fonts differ in width (9 Dec) */
+function fit(s){s.querySelectorAll('.big,.ihead').forEach(e=>{if(e.classList.contains('mark')||!e.clientWidth)return;e.style.fontSize='';let n=0;while(e.scrollWidth>e.clientWidth+1&&n++<30)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*.95+'px'})}
+document.fonts&&document.fonts.ready.then(()=>fit(slides[cur]));
 function fwd(){const s=slides[cur];if(s.classList.contains('pre')){s.classList.remove('pre');return}show(cur+1)}
 el('next').addEventListener('click',fwd);
 el('prev').addEventListener('click',()=>show(cur-1));
