@@ -7,7 +7,7 @@
 <title>Jake&#39;s FamBam 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,800;9..144,900&family=Libre+Baskerville:ital@0;1&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,800;9..144,900&family=Permanent+Marker&family=Libre+Baskerville:ital@0;1&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: deadpan narrator; the family's own replies do the teasing.
@@ -167,25 +167,26 @@ body{background:#22090e;display:grid;place-items:center;font:16px/1.45 Outfit,sy
 #ppl span{font-size:13px;padding:6px 10px 6px 8px;border:1px solid #6e1f2b33;opacity:.6;display:inline-flex;align-items:center;gap:6px}
 #ppl span i{width:10px;height:10px;border-radius:50%;display:inline-block}
 #ppl span.me{opacity:1;border-color:var(--m);font-weight:500}
-/* centre content around the eyeline (9 Dec) */
-.slide{justify-content:center}
-#s2 .scale{margin:26px 0 0}
-#s3 .clock{margin-top:28px}
-.rule{margin-bottom:0}
-#s5 ul{margin-top:28px}
-#s5 .end{margin-bottom:0}
-#s6 .q{margin-top:0}
-#s6 .ctx{margin-top:18px;margin-bottom:0}
-#s10 .mid{flex:none}
-#s10 .end{margin-bottom:0}
-.tl{margin-top:22px;margin-bottom:0}
+/* bring top-heavy content down towards the middle; low content stays low (9 Dec) */
+#s2>:first-child,#s3>:first-child,#s5>:first-child,#s12>:first-child,#s13>:first-child,#s14>:first-child{margin-top:auto}
 #s13 .gq{margin-top:0}
-#s13 .gnav{margin-top:26px;margin-bottom:0}
-.everyone{margin-top:22px}
+#s6.pre{justify-content:center}
 /* catchphrase: big intro beat, tap to reveal (9 Dec) */
 #s6 .intro{display:none}
 #s6.pre>*{display:none}
-#s6.pre>.intro{display:block;font-size:clamp(46px,14.6vw,62px);line-height:.92}
+#s6.pre>.intro{display:flex}
+.intro{flex-direction:column;align-items:center;text-align:center;gap:6px}
+.intro .imark{font-size:150px;line-height:.55;height:70px;color:var(--clay);animation:iwob 2.4s ease-in-out infinite}
+.intro .ihead{font:400 clamp(44px,13.5vw,58px)/1.02 "Permanent Marker",cursive;color:var(--m);transform:rotate(-4deg);margin:14px 0 26px;animation:iin .6s cubic-bezier(.2,1.4,.4,1) both}
+.intro .itap{font:500 15px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:12px 20px;border:1.5px solid currentColor;clip-path:polygon(2% 0,100% 6%,97% 100%,0 92%);animation:ipulse 1.6s ease-in-out infinite .6s}
+.intro .itap span{display:inline-block;animation:inudge 1.6s ease-in-out infinite .6s}
+@keyframes iwob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(6deg) translateY(-6px)}}
+@keyframes iin{from{opacity:0;transform:rotate(-14deg) scale(.6)}to{opacity:1;transform:rotate(-4deg) scale(1)}}
+@keyframes ipulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes inudge{0%,100%{transform:none}50%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){.intro *{animation:none!important}}
+/* the intro beat already says "Your catchphrase"; drop the small label so the quote mark has room (9 Dec) */
+#s6>.kick{display:none}
 #s6 blockquote{font-size:clamp(36px,11vw,48px);line-height:1.1}
 #s6:not(.pre)>*{animation:rv .5s cubic-bezier(.2,.8,.2,1) both}
 #s6:not(.pre)>.q{animation-delay:.08s}
@@ -243,7 +244,7 @@ body{background:#22090e;display:grid;place-items:center;font:16px/1.45 Outfit,sy
   </section>
 
   <section class="slide bone pre" id="s6" data-reveal aria-label="Catchphrase">
-    <h2 class="big intro pop">Your<br>catchphrase</h2>
+    <div class="intro"><span class="imark big" aria-hidden="true">“</span><h2 class="ihead">Your catchphrase</h2><p class="itap">Tap to see <span aria-hidden="true">→</span></p></div>
     <p class="kick pop">Your catchphrase</p>
     <div class="q pop d2">
       <span class="mark big">“</span>
@@ -294,7 +295,7 @@ body{background:#22090e;display:grid;place-items:center;font:16px/1.45 Outfit,sy
   </section>
 
   <section class="slide maroon interactive" id="s13" aria-label="Guess who">
-    <p class="kick pop">Guess who</p>
+    <p class="kick pop">Guess who<span id="gn"></span></p>
     <div class="gq pop d2">
       <span class="mark big">“</span>
       <blockquote class="it" id="gq"></blockquote>
@@ -405,9 +406,9 @@ const FAMC={Dad:'#4a2e1f',Mum:'#e07a2e',Brooke:'#0960cc',Skye:'#bad69b',Flynn:PU
  el('board').innerHTML=fam.map(([n,v])=>`<div class="r"><span>${n}</span><span class="bar" style="width:${(v/max*100).toFixed(1)}%;background:${col[n]||'#8a3a46'}"></span><span class="n">${v.toLocaleString('en-GB')}</span></div>`).join('')}
 
 // guess who
-{const rounds=[['He was referring to the white powder on top of his nose 🤣','Mum','24 November, on Nox and the wood pile.'],['Kentucky Fried Cat','Dad','18 April, on Brooke’s “could be dog could be chicken”.']];
+{const rounds=[['He was referring to the white powder on top of his nose 🤣','Mum','24 November, on Nox and the wood pile.'],['Kentucky Fried Cat','Dad','18 April, on Brooke’s “could be dog could be chicken”.'],['Holy rizzly bear lad','Flynn','4 February.'],['hi all just want you to know i got beat on for footy today','Brooke','9 May. She meant “best on”.'],['Is this your stalking app?','Skye','4 October.']];
  const names=['Dad','Mum','Brooke','Skye','Flynn','Kyra'];let r=0,done=false;
- function load(){done=false;el('gq').textContent=rounds[r][0];el('gres').textContent='';
+ function load(){done=false;el('gq').textContent=rounds[r][0];el('gn').textContent=` · ${r+1} of ${rounds.length}`;el('gres').textContent='';
   el('chips').innerHTML=names.map(n=>`<button class="chip" data-n="${n}">${n}</button>`).join('');
   el('gnext').textContent=r<rounds.length-1?'Skip →':'Next →'}
  el('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b||done)return;const ok=b.dataset.n===rounds[r][1];
