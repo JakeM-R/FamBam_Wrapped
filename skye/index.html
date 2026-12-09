@@ -161,6 +161,31 @@ body{background:#1a1412;display:grid;place-items:center;font:16px/1.45 Outfit,sy
 
 @media (prefers-reduced-motion:reduce){.pop,.slide,#shapes g.s,#shapes path.f,.ground,#deco>g{transition:none!important;transform:none}.on .pop{opacity:1}}
 @media (max-height:700px){.slide{padding-top:50px}#s2 h2{font-size:110px}#s4 h2{font-size:76px}#s6 h2{font-size:84px}#s8 h2{font-size:52px}}
+/* centre content around the eyeline (9 Dec) */
+.slide{justify-content:center}
+#s2 .scale{margin:26px 0 0}
+#s3 .clock{margin-top:28px}
+#s3 .rule{margin-bottom:0}
+#s4 ul,#s4 .tiny{margin-top:28px}
+#s4 .end{margin-bottom:0}
+#s5 .q{margin:0}
+#s7 .end{margin-top:22px;margin-bottom:0}
+#s8 .mid{flex:none}
+#s8 ul{margin-top:22px}
+#s8 .end{margin-bottom:0}
+.tl{margin-top:22px;margin-bottom:0}
+#s10 .gq{margin-top:0}
+#s10 .gnav{margin-top:26px;margin-bottom:0}
+.everyone{margin-top:22px}
+/* catchphrase: big intro beat, tap to reveal (9 Dec) */
+#s5 .intro{display:none}
+#s5.pre>*{display:none}
+#s5.pre>.intro{display:block;font-size:clamp(46px,14.6vw,62px);line-height:.92}
+#s5 blockquote{font-size:clamp(36px,11vw,48px);line-height:1.1}
+#s5:not(.pre)>*{animation:rv .5s cubic-bezier(.2,.8,.2,1) both}
+#s5:not(.pre)>.q{animation-delay:.08s}
+@keyframes rv{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#s5:not(.pre)>*{animation:none}}
 </style>
 </head>
 <body>
@@ -202,7 +227,8 @@ body{background:#1a1412;display:grid;place-items:center;font:16px/1.45 Outfit,sy
     </ul>
     <p class="end small pop d4">Most-said name: Dad, 12. Kyra: 1.</p>
   </section>
-  <section class="slide bone" id="s5" aria-label="Catchphrase">
+  <section class="slide bone pre" id="s5" data-reveal aria-label="Catchphrase">
+    <h2 class="big intro pop">Your<br>catchphrase</h2>
     <p class="kick pop">Your catchphrase</p>
     <div class="q pop d2">
       <span class="mark big">“</span>
@@ -389,15 +415,17 @@ const slides=[...document.querySelectorAll('.slide')],stage=el('stage'),bars=el(
 bars.innerHTML=slides.map(()=>'<i><b></b></i>').join('');
 const fills=[...bars.querySelectorAll('b')];
 let cur=0;
-function show(i){cur=Math.max(0,Math.min(slides.length-1,i));
+function show(i){const from=cur;cur=Math.max(0,Math.min(slides.length-1,i));
+ if('reveal' in slides[cur].dataset)slides[cur].classList.toggle('pre',cur>from||cur===from);
  slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
  decos.forEach((g,k)=>g.classList.toggle('on',k===cur));
  fills.forEach((f,k)=>f.style.width=k<=cur?'100%':'0');
  stage.dataset.tone=slides[cur].classList.contains('bone')?'bone':'dark';
  place(cur)}
-el('next').addEventListener('click',()=>show(cur+1));
+function fwd(){const s=slides[cur];if(s.classList.contains('pre')){s.classList.remove('pre');return}show(cur+1)}
+el('next').addEventListener('click',fwd);
 el('prev').addEventListener('click',()=>show(cur-1));
-addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key===' ')fwd();if(e.key==='ArrowLeft')show(cur-1)});
 const q=new URLSearchParams(location.search).get('s');show(q?+q:0);
 }
 </script>
