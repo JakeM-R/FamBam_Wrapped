@@ -7,7 +7,7 @@
 <title>Jake&#39;s FamBam 2026</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,800;9..144,900&family=Permanent+Marker&family=Libre+Baskerville:ital@0;1&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,800;9..144,900&family=JetBrains+Mono:wght@800&family=Libre+Baskerville:ital@0;1&family=Outfit:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: deadpan narrator; the family's own replies do the teasing.
@@ -32,7 +32,7 @@ body{background:#22090e;display:grid;place-items:center;font:16px/1.45 Outfit,sy
 .slide{position:absolute;inset:0;padding:60px 28px 30px;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .25s ease-out,visibility 0s .25s;z-index:2}
 .slide.on{opacity:1;visibility:visible;transition:opacity .35s ease-out .25s}
 .bone{color:var(--m)}.maroon{color:var(--bone)}
-.big{font-family:Fraunces,Georgia,serif;font-weight:900;font-variation-settings:"opsz" 144;line-height:.86;letter-spacing:-.02em}
+.big{font-family:"JetBrains Mono",ui-monospace,monospace;font-weight:800;font-variation-settings:"opsz" 144;line-height:.86;letter-spacing:-.02em}
 .it{font-family:"Libre Baskerville",Georgia,serif;font-style:italic}
 .small{font-size:13px;opacity:.75}
 .kick{font-size:13px;opacity:.75;margin-bottom:10px}
@@ -169,7 +169,10 @@ body{background:#22090e;display:grid;place-items:center;font:16px/1.45 Outfit,sy
 #ppl span.me{opacity:1;border-color:var(--m);font-weight:500}
 /* bring top-heavy content down towards the middle; low content stays low (9 Dec) */
 #s2>:first-child,#s3>:first-child,#s5>:first-child,#s12>:first-child,#s13>:first-child,#s14>:first-child{margin-top:auto}
-#s13 .gq{margin-top:0}
+#s13 .gq{margin-top:22px}
+@media (max-height:700px){#s13 blockquote{min-height:2.4em}}
+/* quote marks keep the shared serif glyph whatever the display font (9 Dec) */
+.mark,.imark{font-family:Fraunces,Georgia,serif;font-weight:900}
 #s6.pre{justify-content:center}
 /* catchphrase: big intro beat, tap to reveal (9 Dec) */
 #s6 .intro{display:none}
@@ -177,7 +180,7 @@ body{background:#22090e;display:grid;place-items:center;font:16px/1.45 Outfit,sy
 #s6.pre>.intro{display:flex}
 .intro{flex-direction:column;align-items:center;text-align:center;gap:6px}
 .intro .imark{font-size:150px;line-height:.55;height:70px;color:var(--clay);animation:iwob 2.4s ease-in-out infinite}
-.intro .ihead{font:400 clamp(44px,13.5vw,58px)/1.02 "Permanent Marker",cursive;color:var(--m);transform:rotate(-4deg);margin:14px 0 26px;animation:iin .6s cubic-bezier(.2,1.4,.4,1) both}
+.intro .ihead{font:800 clamp(44px,13.5vw,58px)/1.02 "JetBrains Mono",ui-monospace,monospace;color:var(--m);transform:rotate(-4deg);margin:14px 0 26px;animation:iin .6s cubic-bezier(.2,1.4,.4,1) both}
 .intro .itap{font:500 15px Outfit,sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:12px 20px;border:1.5px solid currentColor;clip-path:polygon(2% 0,100% 6%,97% 100%,0 92%);animation:ipulse 1.6s ease-in-out infinite .6s}
 .intro .itap span{display:inline-block;animation:inudge 1.6s ease-in-out infinite .6s}
 @keyframes iwob{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(6deg) translateY(-6px)}}
@@ -354,8 +357,8 @@ function place(k){lay[k].forEach(([x,y,s,r,f],i)=>{gs[i].style.transform=`transl
  el('pov').innerHTML=`<defs><clipPath id="cd"><path d="${dP}" transform="${tD}"/></clipPath></defs>`+
  `<path d="${eP}" transform="${tE}" fill="none" stroke="${PURL}" stroke-width="2.5" vector-effect="non-scaling-stroke"/>`+
  `<g clip-path="url(#cd)"><path d="${eP}" transform="${tE}" fill="${BLEND}"/></g>`+
- `<text x="112" y="364" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="22" fill="${M}">You</text>`+
- `<text x="252" y="364" text-anchor="middle" font-family="Fraunces,serif" font-weight="800" font-size="22" fill="${BONE}">Flynn</text>`+
+ `<text x="112" y="364" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="22" fill="${M}">You</text>`+
+ `<text x="252" y="364" text-anchor="middle" font-family="JetBrains Mono,monospace" font-weight="800" font-size="22" fill="${BONE}">Flynn</text>`+
  ['mog','goated','aura'].map((w,i)=>`<text x="183" y="${352+i*17}" text-anchor="middle" font-family="Libre Baskerville,serif" font-style="italic" font-size="13" fill="${BONE}">${w}</text>`).join('')}
 
 // family scale
@@ -431,7 +434,10 @@ function show(i){const from=cur;cur=Math.max(0,Math.min(slides.length-1,i));
  slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
  fills.forEach((f,k)=>f.style.width=k<=cur?'100%':'0');
  stage.dataset.tone=slides[cur].classList.contains('bone')?'bone':'maroon';
- place(cur)}
+ place(cur);fit(slides[cur])}
+/* shrink a heading that is wider than its slide, since display fonts differ in width (9 Dec) */
+function fit(s){s.querySelectorAll('.big,.ihead').forEach(e=>{if(e.classList.contains('mark')||!e.clientWidth)return;e.style.fontSize='';let n=0;while(e.scrollWidth>e.clientWidth+1&&n++<30)e.style.fontSize=parseFloat(getComputedStyle(e).fontSize)*.95+'px'})}
+document.fonts&&document.fonts.ready.then(()=>fit(slides[cur]));
 function fwd(){const s=slides[cur];if(s.classList.contains('pre')){s.classList.remove('pre');return}show(cur+1)}
 el('next').addEventListener('click',fwd);
 el('prev').addEventListener('click',()=>show(cur-1));
